@@ -1,508 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Afterword — thoughtful writing about heartbreak, respect, emotional maturity and personal growth.">
-  <meta name="theme-color" content="#111111">
-  <title>AFTERWORD. — A guide to growth</title>
-  <style>
-    :root {
-      --ink: #171715;
-      --muted: #77736c;
-      --paper: #f4f1eb;
-      --line: #ded9cf;
-      --dark: #111110;
-      --white: #f5f1e9;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
-    a { color: inherit; }
-    .wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
-    header { background: var(--dark); color: var(--white); }
-    nav { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #34332f; }
-    .brand { font: 22px var(--serif); letter-spacing: .12em; text-decoration: none; }
-    .navlinks { display: flex; gap: 25px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-    .navlinks a { color: #c8c2b8; text-decoration: none; }
-    .navlinks a:hover { color: white; }
-    .hero { padding: 110px 0 100px; max-width: 780px; }
-    .eyebrow { color: #aaa398; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { font: clamp(54px, 9vw, 100px)/.98 var(--serif); font-weight: 400; letter-spacing: -.055em; margin: 26px 0; }
-    .hero p { color: #c5beb3; font: 18px/1.8 var(--serif); max-width: 570px; }
-    .hero-link { display: inline-block; margin-top: 28px; padding: 13px 18px; border: 1px solid #777168; text-decoration: none; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
-    .hero-link:hover { background: var(--white); color: var(--dark); }
-    section { padding: 85px 0; border-bottom: 1px solid var(--line); }
-    .section-top { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 38px; }
-    h2 { font: clamp(34px, 5vw, 54px)/1.1 var(--serif); font-weight: 400; letter-spacing: -.035em; margin: 12px 0 0; }
-    .section-note { max-width: 340px; color: var(--muted); font-size: 13px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card { display: block; min-height: 245px; padding: 25px; border: 1px solid var(--line); text-decoration: none; transition: background .2s, transform .2s; }
-    .card:hover { background: #ebe6dc; transform: translateY(-3px); }
-    .number { color: #918a7e; font-size: 11px; letter-spacing: .15em; }
-    .card h3 { font: 27px/1.2 var(--serif); font-weight: 400; margin: 36px 0 12px; }
-    .card p { color: var(--muted); font-size: 13px; margin: 0; }
-    .quote { background: #eae5db; padding: 70px 0; }
-    blockquote { max-width: 820px; margin: 0; font: clamp(29px, 5vw, 48px)/1.3 var(--serif); letter-spacing: -.025em; }
-    .quote cite { display: block; margin-top: 24px; color: var(--muted); font: 11px var(--sans); letter-spacing: .15em; text-transform: uppercase; }
-    .article-list { border-top: 1px solid var(--line); }
-    .article { display: grid; grid-template-columns: 150px 1fr; gap: 30px; padding: 25px 0; border-bottom: 1px solid var(--line); }
-    .article small { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
-    .article h3 { font: 26px var(--serif); font-weight: 400; margin: 0 0 7px; }
-    .article p { color: var(--muted); font-size: 13px; margin: 0; max-width: 650px; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
-    .about-grid p { color: #5f5b54; font: 17px/1.9 var(--serif); margin-top: 0; }
-    footer { background: var(--dark); color: #c5beb3; padding: 35px 0; font-size: 11px; letter-spacing: .08em; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
-
-    .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .library-item { border: 1px solid var(--line); padding: 25px; }
-    .library-item h3 { font: 27px/1.2 var(--serif); font-weight: 400; margin: 15px 0 10px; }
-    .library-item p { color: var(--muted); font-size: 13px; }
-    .tag { color: #8b8377; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
-    .principle-list { counter-reset: principle; }
-    .principle { display: grid; grid-template-columns: 52px 1fr; gap: 18px; border-top: 1px solid var(--line); padding: 20px 0; }
-    .principle:before { counter-increment: principle; content: counter(principle, decimal-leading-zero); color: #8b8377; font-size: 12px; }
-    .principle h3 { font: 24px var(--serif); font-weight: 400; margin: 0 0 5px; }
-    .principle p { color: var(--muted); font-size: 13px; margin: 0; }
-    .letter { background: #eae5db; padding: 28px; margin: 14px 0; }
-    .letter h3 { font: 27px var(--serif); font-weight: 400; margin: 0 0 15px; }
-    .letter p { font: 16px/1.9 var(--serif); color: #514d46; max-width: 760px; }
-    .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .quote-card { padding: 24px; border: 1px solid var(--line); }
-    .quote-card blockquote { font: 23px/1.4 var(--serif); }
-    .quote-card cite { display: block; margin-top: 16px; color: var(--muted); font: 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-    .journal { background: #eae5db; padding: 28px; }
-    .journal textarea { width: 100%; min-height: 180px; resize: vertical; border: 1px solid #c9c1b5; background: #f7f4ee; padding: 16px; color: var(--ink); font: 15px/1.7 var(--serif); outline: none; }
-    .journal textarea:focus { border-color: #777168; }
-    .journal button, .chess-button { border: 1px solid var(--ink); background: var(--ink); color: white; padding: 12px 16px; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-    .journal button.secondary { background: transparent; color: var(--ink); }
-    .journal small { display: block; color: var(--muted); font-size: 11px; margin: 12px 0; }
-    .chess-panel { background: var(--dark); color: var(--white); padding: 35px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; }
-    .chess-panel h3 { font: 34px var(--serif); font-weight: 400; margin: 8px 0; }
-    .chess-panel p { color: #c5beb3; font-size: 13px; }
-    .chess-button { display: inline-block; margin-top: 15px; background: var(--white); color: var(--dark); text-decoration: none; }
-    .chess-art { display: grid; grid-template-columns: repeat(4,1fr); aspect-ratio: 1; max-width: 260px; justify-self: center; border: 8px solid #d6cfc3; }
-    .chess-art span { display: grid; place-items: center; font-size: clamp(25px, 5vw, 44px); aspect-ratio: 1; }
-    .chess-art span:nth-child(8n+1), .chess-art span:nth-child(8n+3), .chess-art span:nth-child(8n+6), .chess-art span:nth-child(8n+8) { background: #b58863; color: #171717; }
-    .chess-art span:nth-child(8n+2), .chess-art span:nth-child(8n+4), .chess-art span:nth-child(8n+5), .chess-art span:nth-child(8n+7) { background: #f0d9b5; color: #171717; }
-    .journal-status { min-height: 18px; color: #5d594f; font-size: 12px; margin-top: 8px; }
-    @media (max-width: 720px) {
-      .library-grid, .quote-grid { grid-template-columns: 1fr; }
-      .chess-panel { grid-template-columns: 1fr; }
-      .chess-art { width: 100%; }
-    }
-
-
-    .reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .reading-card { border: 1px solid var(--line); padding: 25px; }
-    .reading-card h3 { font: 25px/1.2 var(--serif); font-weight: 400; margin: 10px 0; }
-    .reading-card p, .reading-card li { color: #625e57; font-size: 13px; }
-    .reading-card ul { padding-left: 18px; }
-    .steps { counter-reset: step; border-top: 1px solid var(--line); }
-    .step { display: grid; grid-template-columns: 55px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid var(--line); }
-    .step:before { counter-increment: step; content: "0" counter(step); color: #918a7e; font-size: 12px; letter-spacing: .12em; }
-    .step h3 { font: 24px var(--serif); font-weight: 400; margin: 0 0 5px; }
-    .step p { color: var(--muted); font-size: 13px; margin: 0; max-width: 720px; }
-    .reflection { background: #eae5db; padding: 28px; margin-top: 25px; }
-    .reflection h3 { font: 25px var(--serif); font-weight: 400; margin: 0 0 14px; }
-    .reflection li { margin: 8px 0; color: #625e57; font: 15px/1.6 var(--serif); }
-    details { border-top: 1px solid var(--line); padding: 17px 0; }
-    details:last-child { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; font: 21px var(--serif); }
-    details p { max-width: 760px; color: var(--muted); font-size: 13px; }
-    .closing { background: var(--dark); color: var(--white); padding: 75px 0; }
-    .closing blockquote { font: clamp(30px, 5vw, 52px)/1.25 var(--serif); max-width: 850px; }
-    .closing p { color: #bdb6aa; max-width: 580px; font: 16px/1.8 var(--serif); }
-    @media (max-width: 720px) {
-      .reading-grid { grid-template-columns: 1fr; }
-      .step { grid-template-columns: 35px 1fr; gap: 12px; }
-    }
-
-    @media (max-width: 720px) {
-      .wrap { width: min(100% - 34px, 1100px); }
-      .navlinks { gap: 12px; font-size: 10px; }
-      .hero { padding: 85px 0 75px; }
-      .section-top { display: block; }
-      .section-note { margin-top: 18px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 190px; }
-      .card h3 { margin-top: 22px; }
-      .article { grid-template-columns: 1fr; gap: 8px; }
-      .about-grid { grid-template-columns: 1fr; gap: 15px; }
-      .footer-inner { display: block; }
-      .footer-inner span { display: block; margin-top: 8px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171916">
+<meta name="description" content="AFTERWORD — a quiet place for reflection, philosophy, self-respect and growth.">
+<title>AFTERWORD — A guide for growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#20231f;--muted:#777b72;--paper:#f4f1e9;--card:#fffdf8;--line:#dfddd4;--green:#66745b;--dark:#171916;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(23,25,22,.94);backdrop-filter:blur(14px);color:#f8f6ef;border-bottom:1px solid #ffffff18}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:var(--serif);letter-spacing:.18em;font-size:19px}.navlinks{display:flex;gap:23px;align-items:center;font-size:12px;color:#d2d4cc}.navlinks a:hover{color:white}.menu{display:none;background:none;border:1px solid #ffffff55;color:white;padding:8px 11px;border-radius:5px}
+.hero{background:var(--dark);color:#f7f5ee;padding:100px 0 95px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff12;border-radius:50%;right:-110px;top:-200px;box-shadow:0 0 0 55px #ffffff06,0 0 0 110px #ffffff04;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#a9b29d}.hero h1{font:600 clamp(48px,8vw,88px)/1.05 var(--serif);letter-spacing:-.04em;margin:18px 0 18px;max-width:750px}.hero p{max-width:520px;color:#c4c7bd;font-size:16px}.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-block;padding:12px 18px;border:1px solid #aab39d;color:#f8f6ef;border-radius:2px;font-size:12px;letter-spacing:.06em;transition:.25s}.btn.primary{background:#d9dfd0;color:#20231f;border-color:#d9dfd0}.btn:hover{transform:translateY(-3px);opacity:.88}
+main{padding:70px 0 90px}.section{margin:0 0 82px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700}.section h2{font:600 clamp(28px,4vw,42px)/1.2 var(--serif);margin:7px 0}.intro{max-width:560px;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);padding:25px;min-height:190px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #26291d0c}.card .num{font:14px var(--serif);color:var(--green)}.card h3{font:600 22px var(--serif);margin:12px 0 7px}.card p{font-size:13px;color:var(--muted);margin:0}.textlink{display:inline-block;margin-top:17px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #89927f;padding-bottom:3px}
+.quote-panel{background:#e7e8df;border:1px solid #d9dccf;padding:34px 38px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}.quote-mark{font:60px/1 var(--serif);color:#87917b}.quote-text{font:clamp(21px,3vw,31px)/1.4 var(--serif);max-width:760px;margin:0}.quote-author{font-size:12px;color:#68715f;margin-top:14px}.quote-date{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7c8375;white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature{background:var(--dark);color:#f4f1e9;padding:34px}.feature h3{font:600 28px var(--serif);margin:8px 0}.feature p{color:#c2c7bc;font-size:14px}.feature .textlink{color:#e6eadf}
+.prompt{background:var(--card);border:1px solid var(--line);padding:28px}.prompt h3{font:600 23px var(--serif);margin:8px 0}.prompt p{color:var(--muted);font-size:14px}.prompt button,.journal button{border:1px solid var(--green);background:transparent;color:var(--ink);padding:10px 14px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}.prompt button:hover,.journal button:hover{background:var(--green);color:white}
+.reading-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.book{padding:18px 20px;border:1px solid var(--line);background:var(--card)}.book strong{font:600 18px var(--serif);display:block}.book span{font-size:12px;color:var(--muted)}
+.journal{background:#e9e7de;padding:30px;border:1px solid #d8d5ca}.journal label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 7px}.journal input,.journal textarea{width:100%;padding:12px;border:1px solid #d0cec4;background:#fffdf8;color:var(--ink);font:14px var(--sans);border-radius:0}.journal textarea{min-height:130px;resize:vertical}.journal .hint{font-size:11px;color:var(--muted);margin-top:10px}.saved{font-size:12px;color:#52644a;margin-left:12px}
+footer{background:var(--dark);color:#d8dacf;padding:38px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#9da397;font-size:11px}.foot .brand{font-size:16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.nav{height:64px}.menu{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:#171916;padding:18px 24px 22px;flex-direction:column;align-items:flex-start;gap:14px;border-top:1px solid #ffffff1a}.navlinks.open{display:flex}.hero{padding:75px 0 72px}.hero h1{font-size:clamp(46px,14vw,70px)}main{padding:52px 0 65px}.section{margin-bottom:60px}.grid{grid-template-columns:1fr}.card{min-height:0;padding:22px}.section-head{display:block}.quote-panel{grid-template-columns:1fr;padding:25px}.quote-date{white-space:normal}.split{grid-template-columns:1fr}.reading-list{grid-template-columns:1fr}.feature,.journal{padding:24px}.foot{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 32px,1120px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <header id="home">
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="#home">AFTERWORD.</a>
-        <div class="navlinks">
-          <a href="#explore">Explore</a>
-          <a href="#principles">Principles</a>
-          <a href="#guides">Guides</a>
-          <a href="#library">Library</a>
-          <a href="#mind">Your mind</a>
-          <a href="#chess">Chess</a>
-        </div>
-      </nav>
-      <div class="hero">
-        <div class="eyebrow">A guide to growth · Reflection · Emotional maturity</div>
-        <h1>Some things end.<br>You don't have to.</h1>
-        <p>A thoughtful space for understanding heartbreak, practising respect, and learning how to move forward without losing yourself along the way.</p>
-        <a class="hero-link" href="#explore">Explore the writing &nbsp; ↘</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section id="explore">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">01 / Explore</div><h2>Where do you begin?</h2></div>
-          <p class="section-note">There is no single way to process a difficult experience. Start with the subject that feels closest to what you are going through.</p>
-        </div>
-        <div class="cards">
-          <a class="card" href="#heartbreak"><span class="number">01 — HEARTBREAK</span><h3>When something ends</h3><p>Making room for disappointment, grief and the reality of change.</p></a>
-          <a class="card" href="#moving-on"><span class="number">02 — ACCEPTANCE</span><h3>When they move on</h3><p>Handling the difficult feeling of seeing someone you cared about with somebody else.</p></a>
-          <a class="card" href="#respect"><span class="number">03 — RESPECT</span><h3>Keeping your dignity</h3><p>Learning to respect yourself and other people, even when emotions are complicated.</p></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="quote">
-      <div class="wrap">
-        <blockquote>“You cannot always choose what happens to you. You can choose the kind of person you become in response.”</blockquote>
-        <cite>A thought to carry with you</cite>
-      </div>
-    </div>
-
-    <section id="principles">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">02 / Principles</div><h2>Things worth practising.</h2></div>
-          <p class="section-note">Growth is rarely one grand decision. More often, it is a collection of small choices made consistently.</p>
-        </div>
-        <div class="article-list">
-          <article class="article" id="heartbreak"><small>Heartbreak</small><div><h3>Allow yourself to feel it.</h3><p>You do not have to pretend that something meant nothing just because it ended. Give yourself time to understand what you feel. Healing is not a competition, and there is no fixed timetable.</p></div></article>
-          <article class="article" id="moving-on"><small>Acceptance</small><div><h3>The life you imagined may change.</h3><p>Seeing someone move forward can bring up sadness, jealousy or disappointment. Those feelings do not make you a bad person. Try not to turn them into assumptions, comparisons or actions that hurt anyone. Their choices do not determine your worth.</p></div></article>
-          <article class="article" id="respect"><small>Respect</small><div><h3>Be respectful, especially when it is difficult.</h3><p>Respect means listening, accepting boundaries, speaking honestly and allowing other people to make their own choices. You can disagree or feel hurt without insulting, pressuring or humiliating someone.</p></div></article>
-          <article class="article"><small>Emotional maturity</small><div><h3>Pause before you respond.</h3><p>Not every feeling needs an immediate reaction. Give yourself a moment, consider the impact of your words, and choose a response that reflects your values rather than the intensity of the moment.</p></div></article>
-          <article class="article"><small>Self-respect</small><div><h3>You are allowed to have boundaries.</h3><p>You can care about someone and still decide that distance is healthier. Boundaries are not punishments; they are clear limits that help people treat one another with care.</p></div></article>
-          <article class="article"><small>Moving forward</small><div><h3>Build a life beyond one chapter.</h3><p>Reconnect with friends, interests, learning and the everyday routines that give your life meaning. Moving forward does not require you to erase the past; it means giving the present room to grow.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="guides">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">03 / Practical guides</div><h2>Small steps, real change.</h2></div>
-          <p class="section-note">Understanding an idea is one thing. Practising it in everyday life is another. These are gentle starting points, not strict rules.</p>
-        </div>
-        <div class="reading-grid">
-          <article class="reading-card">
-            <div class="eyebrow">When it feels overwhelming</div>
-            <h3>When you see them with someone else</h3>
-            <p>It can be painful when reality looks different from the future you once imagined. Try to separate what you know from what your mind is filling in.</p>
-            <ul>
-              <li>Name the feeling without judging yourself for having it.</li>
-              <li>Step away from posts or situations that keep reopening the same wound.</li>
-              <li>Do not compare your life with a small glimpse of somebody else's.</li>
-              <li>Choose a trusted person to talk to instead of carrying it alone.</li>
-            </ul>
-          </article>
-          <article class="reading-card">
-            <div class="eyebrow">When you want to react</div>
-            <h3>Pause before sending the message</h3>
-            <p>If you feel angry, embarrassed or desperate to be understood, give yourself time before responding.</p>
-            <ul>
-              <li>Write your thoughts somewhere private, but do not send them immediately.</li>
-              <li>Ask whether the message is honest, necessary and respectful.</li>
-              <li>Accept that another person may not give you the explanation you want.</li>
-              <li>If a boundary has been set, respect it.</li>
-            </ul>
-          </article>
-          <article class="reading-card">
-            <div class="eyebrow">When you feel stuck</div>
-            <h3>Rebuild your everyday life</h3>
-            <p>Progress often begins with ordinary routines. You do not need to transform your whole life in a day.</p>
-            <ul>
-              <li>Keep a steady sleep and study routine where possible.</li>
-              <li>Spend time with people who make you feel safe and accepted.</li>
-              <li>Return to a hobby, sport or interest you enjoy.</li>
-              <li>Notice small improvements without demanding instant happiness.</li>
-            </ul>
-          </article>
-          <article class="reading-card">
-            <div class="eyebrow">When you have made a mistake</div>
-            <h3>Take responsibility without self-hatred</h3>
-            <p>Maturity includes recognising when your behaviour has hurt someone. Accountability is about learning and changing, not endlessly punishing yourself.</p>
-            <ul>
-              <li>Be specific about what you did.</li>
-              <li>Apologise without adding excuses or demanding forgiveness.</li>
-              <li>Listen to the other person's perspective.</li>
-              <li>Show change through consistent behaviour.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="respect-in-practice">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">04 / Everyday respect</div><h2>Respect is more than politeness.</h2></div>
-          <p class="section-note">It is visible in how we listen, disagree, apologise and respond when we do not get what we hoped for.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div><h3>Listen to understand.</h3><p>Give people room to finish what they are saying. You can disagree without dismissing their experience.</p></div></div>
-          <div class="step"><div><h3>Accept a clear no.</h3><p>Do not pressure someone to change their mind, keep explaining themselves or give you access to their time and attention.</p></div></div>
-          <div class="step"><div><h3>Speak about people fairly.</h3><p>Being hurt does not make humiliation, rumours or public insults acceptable. Talk about your own experience without trying to damage someone else's reputation.</p></div></div>
-          <div class="step"><div><h3>Be honest about your intentions.</h3><p>Do not promise what you cannot give. Clear communication is kinder than leaving someone to guess.</p></div></div>
-          <div class="step"><div><h3>Respect yourself too.</h3><p>You can be considerate while still saying what you need, stepping away from unhealthy situations and asking for support.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reflection">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">05 / Reflection</div><h2>Questions worth sitting with.</h2></div>
-          <p class="section-note">You do not need perfect answers. Sometimes a better question is the beginning of a better choice.</p>
-        </div>
-        <div class="reflection">
-          <h3>Take a quiet moment.</h3>
-          <ol>
-            <li>What am I feeling, and what might that feeling be asking me to notice?</li>
-            <li>Am I responding to what actually happened, or to what I fear it means?</li>
-            <li>What would a respectful response look like right now?</li>
-            <li>Is there a boundary I need to communicate or respect?</li>
-            <li>What is one small thing I can do today that supports my wellbeing?</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section id="questions">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">06 / Common questions</div><h2>A few honest answers.</h2></div>
-          <p class="section-note">Some experiences are complicated. These answers are starting points, not universal rules.</p>
-        </div>
-        <details>
-          <summary>Is it wrong that I feel jealous?</summary>
-          <p>No. Jealousy is a feeling, not a verdict on your character. What matters is how you handle it. You can acknowledge it, understand what is underneath it, and still choose not to act in a controlling or hurtful way.</p>
-        </details>
-        <details>
-          <summary>How do I stop comparing myself to the new person?</summary>
-          <p>There may be no fair comparison to make. You do not know the full reality of their relationship, and another person's qualities do not cancel yours. Reduce the habits that feed comparison and return your attention to your own life.</p>
-        </details>
-        <details>
-          <summary>Do I have to stay friends with an ex?</summary>
-          <p>No. Some people remain friends, while others need distance. You can be civil and respectful without maintaining a friendship. Be clear, avoid using silence as punishment, and respect each person's boundaries.</p>
-        </details>
-        <details>
-          <summary>What if I still miss them?</summary>
-          <p>Missing someone does not automatically mean you should reconnect. It can simply mean the relationship mattered to you. Let the feeling exist while you consider what is healthy and respectful now.</p>
-        </details>
-        <details>
-          <summary>How do I apologise if I hurt someone?</summary>
-          <p>Say what you are sorry for, acknowledge its impact, and avoid making the apology about getting reassurance. You can offer to make things right, but the other person is allowed to decide whether they accept the apology.</p>
-        </details>
-        <details>
-          <summary>When should I ask someone for help?</summary>
-          <p>If sadness, stress or relationship difficulties are making everyday life feel unmanageable, speak with someone you trust, such as a supportive adult, school counsellor or mental health professional. You deserve support; you do not have to figure everything out alone.</p>
-        </details>
-      </div>
-    </section>
-
-    <div class="closing">
-      <div class="wrap">
-        <div class="eyebrow">A final thought</div>
-        <blockquote>You can leave a chapter with tenderness for what it was, honesty about what it became, and hope for what comes next.</blockquote>
-        <p>Growth does not mean becoming unaffected. It means learning to care without losing your principles, and to move forward without wishing harm on anyone.</p>
-      </div>
-    </div>
-
-
-    <section id="library">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">08 / The library</div><h2>Ideas to return to.</h2></div>
-          <p class="section-note">Longer reflections on love, loss, character and the complicated work of being human.</p>
-        </div>
-        <div class="library-grid">
-          <article class="library-item"><div class="tag">Love & attachment</div><h3>When love is not enough</h3><p>Love matters, but so do timing, compatibility, communication and the willingness of two people to build something together. Caring deeply does not mean a relationship can always continue.</p></article>
-          <article class="library-item"><div class="tag">Acceptance</div><h3>The difference between acceptance and approval</h3><p>Accepting reality does not mean agreeing with every decision or pretending that it did not hurt. It means recognising what has happened so you can decide what to do next.</p></article>
-          <article class="library-item"><div class="tag">Character</div><h3>Who you are when nobody applauds</h3><p>Character is shaped by ordinary decisions: keeping your word, respecting boundaries, admitting mistakes and treating people well when there is nothing to gain.</p></article>
-          <article class="library-item"><div class="tag">Emotional maturity</div><h3>Strength without hardness</h3><p>Being strong does not require becoming cold. You can be honest about pain, ask for help, remain compassionate and still maintain healthy boundaries.</p></article>
-          <article class="library-item"><div class="tag">Human behaviour</div><h3>The stories we tell ourselves</h3><p>When information is missing, the mind often creates explanations. Before believing the most painful interpretation, pause and ask what you actually know.</p></article>
-          <article class="library-item"><div class="tag">Personal growth</div><h3>Becoming someone you respect</h3><p>Rather than trying to become impressive to everyone, build habits and values that make you trust your own decisions. Progress is measured in practice, not performance.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="foundations">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">09 / The principles</div><h2>A few things to stand by.</h2></div>
-          <p class="section-note">These are not rules for judging others. They are reminders to use when deciding how you want to behave.</p>
-        </div>
-        <div class="principle-list">
-          <article class="principle"><div><h3>Be honest, but not cruel.</h3><p>Truth does not need humiliation to be truthful. Choose words that are clear and considerate.</p></div></article>
-          <article class="principle"><div><h3>Respect boundaries the first time.</h3><p>A person's limits are not an invitation to negotiate endlessly. Respect includes accepting their decision.</p></div></article>
-          <article class="principle"><div><h3>Do not make pain someone else's punishment.</h3><p>Take time to process difficult emotions without using them to control, threaten or embarrass another person.</p></div></article>
-          <article class="principle"><div><h3>Take responsibility for your part.</h3><p>Own your choices, apologise when appropriate and let changed behaviour support your words.</p></div></article>
-          <article class="principle"><div><h3>Keep learning.</h3><p>Being wrong is not the end of growth. Listen, reconsider and be willing to improve your understanding.</p></div></article>
-          <article class="principle"><div><h3>Offer yourself the same humanity.</h3><p>Self-respect includes patience with your own learning. Accountability and self-compassion can exist together.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="letters">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">10 / Letters to the reader</div><h2>For the days that feel heavier.</h2></div>
-          <p class="section-note">Not every letter will fit every situation. Take the words that help, and leave the rest.</p>
-        </div>
-        <article class="letter">
-          <div class="tag">For the person who feels replaced</div>
-          <h3>You were never in competition with their future.</h3>
-          <p>It can be difficult to see someone you once imagined a future with begin a different chapter. You may wonder what the other person has that you do not. But another person's relationship is not a measurement of your value. You are not required to compete for a place in a life that has changed. Let yourself feel what you feel, protect your peace where you can, and remember that your story has not stopped.</p>
-        </article>
-        <article class="letter">
-          <div class="tag">For the person learning to apologise</div>
-          <h3>You can be accountable and still keep growing.</h3>
-          <p>Making a mistake does not make you incapable of becoming better. Do not hide from the impact of your actions, but do not turn one moment into your entire identity either. A sincere apology makes room for the other person's feelings. Real change continues after the apology, in the choices nobody may notice.</p>
-        </article>
-        <article class="letter">
-          <div class="tag">For the person who feels behind</div>
-          <h3>Your life is not a race against someone else's timeline.</h3>
-          <p>There will be moments when other people seem happier, more certain or further ahead. You see only a small part of their lives. Give yourself permission to grow at a human pace. Learn something, care for someone, try again and let ordinary days count. A meaningful life is not built by comparison.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="quotes">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">11 / Philosophy</div><h2>Words that endure.</h2></div>
-          <p class="section-note">A few brief quotations from public-domain philosophical and literary works, alongside reflections of our own.</p>
-        </div>
-        <div class="quote-grid">
-          <div class="quote-card"><blockquote>“The unexamined life is not worth living.”</blockquote><cite>Plato · Apology, translated by Benjamin Jowett</cite></div>
-          <div class="quote-card"><blockquote>“I think, therefore I am.”</blockquote><cite>René Descartes · Discourse on the Method</cite></div>
-          <div class="quote-card"><blockquote>“We know what we are, but know not what we may be.”</blockquote><cite>William Shakespeare · Hamlet</cite></div>
-        </div>
-        <div class="reflection">
-          <h3>Our own reflections</h3>
-          <p>Do not let a temporary emotion make a permanent decision.</p>
-          <p>Respect is most meaningful when it is difficult to give.</p>
-          <p>You can miss what was, while still making room for what may be.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="mind">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">12 / What's on your mind?</div><h2>A space to put your thoughts.</h2></div>
-          <p class="section-note">Write privately. You can use this space to reflect, untangle a thought or leave yourself a reminder.</p>
-        </div>
-        <div class="journal">
-          <h3 style="font:27px var(--serif);font-weight:400;margin-top:0">A note to yourself.</h3>
-          <textarea id="mindNote" maxlength="10000" placeholder="What's been on your mind lately? You don't need to make it sound perfect..."></textarea>
-          <small>Your writing is saved only in this browser on this device. It is not sent to AFTERWORD or shared publicly. Avoid entering passwords or identifying private details.</small>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button id="saveNote" type="button">Save privately</button>
-            <button id="clearNote" class="secondary" type="button">Clear note</button>
-          </div>
-          <div id="journalStatus" class="journal-status" role="status" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="chess">
-      <div class="wrap">
-        <div class="section-top">
-          <div><div class="eyebrow">13 / The chess room</div><h2>Take a moment. Think ahead.</h2></div>
-          <p class="section-note">A quiet corner for strategy, patience and the pleasure of thinking a few moves ahead.</p>
-        </div>
-        <div class="chess-panel">
-          <div>
-            <div class="eyebrow">A game of patience</div>
-            <h3>Make your next move.</h3>
-            <p>Play chess online against other people or a computer. AFTERWORD opens a dedicated chess experience in a new tab.</p>
-            <a class="chess-button" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Enter the chess room ↗</a>
-            <p style="font-size:11px;margin-top:18px">Chess is hosted by Lichess, an independent service. Its own account and privacy terms apply if you choose to use it.</p>
-          </div>
-          <div class="chess-art" aria-label="Decorative chessboard">
-            <span>♜</span><span>♞</span><span>♝</span><span>♛</span>
-            <span>♟</span><span>♟</span><span>♟</span><span>♟</span>
-            <span>♙</span><span>♙</span><span>♙</span><span>♙</span>
-            <span>♖</span><span>♘</span><span>♗</span><span>♕</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap">
-        <div class="about-grid">
-          <div><div class="eyebrow">14 / About</div><h2>A place to reflect.</h2></div>
-          <div>
-            <p>AFTERWORD is a growing collection of reflections on relationships, emotional maturity, self-respect and personal development.</p>
-            <p>It is not a substitute for professional support, and it does not claim to have every answer. Its purpose is simpler: to encourage thoughtful questions, kinder choices and steady growth.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div>AFTERWORD. &nbsp; — &nbsp; A GUIDE TO GROWTH</div>
-      <span>Thoughtful words. Respectful choices. Room to grow.</span>
-    </div>
-  </footer>
-
+<header><div class="wrap nav"><a class="brand" href="#home">AFTERWORD</a><button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">MENU</button><nav class="navlinks" id="navlinks"><a href="#thought">Daily Thought</a><a href="#academy">Academy</a><a href="#debate">Debate Room</a><a href="#reading">Reading Room</a><a href="#journal">Journal</a><a href="#chess">Chess</a></nav></div></header>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow">A guide for growth · Est. 2026</div><h1>Some endings<br>become beginnings.</h1><p>A quiet place to think clearly, rebuild self-respect, understand yourself and keep moving forward. Growth is not becoming someone else. It is learning to become more yourself.</p><div class="hero-actions"><a class="btn primary" href="#academy">Begin exploring</a><a class="btn" href="#thought">Today's thought</a></div></div></section>
+<main class="wrap">
+<section class="section reveal" id="thought"><div class="section-head"><div><div class="kicker">01 / A moment to reflect</div><h2>Daily Thought</h2><p class="intro">A new philosopher's quotation is selected each calendar day. Return tomorrow for another perspective.</p></div></div><div class="quote-panel"><div><div class="quote-mark">“</div><p class="quote-text" id="dailyQuote">The unexamined life is not worth living.</p><div class="quote-author" id="quoteAuthor">— Socrates · as recorded by Plato, Apology</div></div><div class="quote-date" id="quoteDate"></div></div><p class="intro" style="font-size:11px;margin-top:10px">Quotes are selected from a curated collection. Translations and wording can vary between editions.</p></section>
+<section class="section reveal" id="academy"><div class="section-head"><div><div class="kicker">02 / Learn deliberately</div><h2>The Academy</h2><p class="intro">Practical ideas for emotional intelligence, self-respect and a more thoughtful life.</p></div></div><div class="grid">
+<article class="card"><div class="num">LESSON 01</div><h3>Emotional intelligence</h3><p>Recognise what you feel, understand what triggers it and choose a response instead of reacting automatically.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+<article class="card"><div class="num">LESSON 02</div><h3>Self-respect</h3><p>Build standards that protect your values without turning pride into stubbornness or disrespect.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+<article class="card"><div class="num">LESSON 03</div><h3>Acceptance</h3><p>Accepting reality is not approving of everything. It is choosing to work with what is true.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+<article class="card"><div class="num">LESSON 04</div><h3>Healthy boundaries</h3><p>Learn to say no calmly, communicate clearly and recognise when distance is necessary.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+<article class="card"><div class="num">LESSON 05</div><h3>Discipline</h3><p>Small promises kept consistently can build trust in yourself more reliably than dramatic plans.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+<article class="card"><div class="num">LESSON 06</div><h3>Perspective</h3><p>One difficult chapter can matter without becoming the entire story of your life.</p><a class="textlink" href="#reflection">Reflect on this</a></article>
+</div></section>
+<section class="section reveal" id="debate"><div class="section-head"><div><div class="kicker">03 / Challenge your thinking</div><h2>The Debate Room</h2><p class="intro">There are questions worth sitting with. Consider both sides before deciding what you believe.</p></div></div><div class="split"><div class="prompt"><div class="kicker">Question of perspective</div><h3 id="debateQuestion">Is it more important to be understood, or to understand others?</h3><p id="debateSub">Think about relationships, empathy and the limits of our own perspective.</p><button id="newDebate">Another question ↗</button></div><div class="feature"><div class="kicker">A useful practice</div><h3>Argue with care.</h3><p>Try to explain the strongest version of an opposing view before responding. Changing your mind when the evidence changes is a strength, not a defeat.</p><a class="textlink" href="#journal">Write down your view</a></div></div></section>
+<section class="section reveal" id="reading"><div class="section-head"><div><div class="kicker">04 / Read beyond yourself</div><h2>The Reading Room</h2><p class="intro">A starting shelf of influential works. Some are challenging; take your time and read critically.</p></div></div><div class="reading-list">
+<div class="book"><strong>Meditations</strong><span>Marcus Aurelius · Stoic philosophy</span></div><div class="book"><strong>Apology</strong><span>Plato · Socrates and the examined life</span></div><div class="book"><strong>Letters from a Stoic</strong><span>Seneca · Character, time and adversity</span></div><div class="book"><strong>Man's Search for Meaning</strong><span>Viktor E. Frankl · Meaning and resilience</span></div><div class="book"><strong>Either/Or</strong><span>Søren Kierkegaard · Choice and existence</span></div><div class="book"><strong>The Republic</strong><span>Plato · Justice, society and the good life</span></div></div></section>
+<section class="section reveal" id="reflection"><div class="section-head"><div><div class="kicker">05 / Ask yourself</div><h2>Reflection prompts</h2><p class="intro">A few honest questions can reveal more than a dozen rushed answers.</p></div></div><div class="grid"><div class="card"><div class="num">01</div><h3>What is within my control?</h3><p>Separate what you can influence from what you cannot. Where could your energy be better spent?</p></div><div class="card"><div class="num">02</div><h3>What do I value?</h3><p>Which principles do you want your actions to reflect, especially when things become difficult?</p></div><div class="card"><div class="num">03</div><h3>What can I learn?</h3><p>Look at a recent challenge with curiosity. What would you do differently next time?</p></div></div></section>
+<section class="section reveal" id="journal"><div class="section-head"><div><div class="kicker">06 / Your private space</div><h2>The Growth Journal</h2><p class="intro">Write honestly, without trying to make every thought sound perfect.</p></div></div><div class="journal"><label for="journalTitle">Today's heading</label><input id="journalTitle" maxlength="90" placeholder="A thought I want to remember..."><label for="journalText">Your reflection</label><textarea id="journalText" maxlength="5000" placeholder="What has been on your mind? What did you learn? What do you want to work on?"></textarea><div style="margin-top:15px"><button id="saveJournal">Save on this device</button><span class="saved" id="saveStatus" aria-live="polite"></span></div><p class="hint">Your entry is stored only in this browser on this device. It is not uploaded or shared. Avoid writing passwords or highly private identifying information here.</p></div></section>
+<section class="section reveal" id="chess"><div class="section-head"><div><div class="kicker">07 / Think ahead</div><h2>The Chess Room</h2><p class="intro">A place to practise patience, planning and seeing beyond the next move.</p></div></div><div class="feature"><div class="kicker">Play and learn</div><h3>One move at a time.</h3><p>Play chess, solve puzzles or study games on Lichess. The link opens the chess site in a new tab.</p><a class="btn primary" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Enter the Chess Room ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><div class="brand">AFTERWORD</div><small>A guide for growth. Think deeply. Act deliberately. Keep becoming.</small><small>© <span id="year"></span> AFTERWORD</small></div></footer>
 <script>
-  (function () {
-    const note = document.getElementById("mindNote");
-    const status = document.getElementById("journalStatus");
-    const key = "afterword-private-note-v1";
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved) note.value = saved;
-    } catch (e) {
-      status.textContent = "Private browser storage is unavailable here. You can still write, but it may not be saved.";
-    }
-    document.getElementById("saveNote").addEventListener("click", function () {
-      try {
-        localStorage.setItem(key, note.value);
-        status.textContent = "Saved privately in this browser.";
-      } catch (e) {
-        status.textContent = "Could not save in this browser. You may wish to copy your note somewhere safe.";
-      }
-    });
-    document.getElementById("clearNote").addEventListener("click", function () {
-      note.value = "";
-      try {
-        localStorage.removeItem(key);
-        status.textContent = "Your saved note was cleared from this browser.";
-      } catch (e) {
-        status.textContent = "The note was cleared from the box, but browser storage could not be updated.";
-      }
-    });
-  })();
+const quotes=[
+["The unexamined life is not worth living.","Socrates · as recorded by Plato, Apology"],
+["Knowing yourself is the beginning of all wisdom.","Aristotle · commonly attributed; wording varies"],
+["He who has a why to live can bear almost any how.","Friedrich Nietzsche · Twilight of the Idols / related writings; translation varies"],
+["You have power over your mind — not outside events. Realise this, and you will find strength.","Marcus Aurelius · Meditations, 12.36; translation varies"],
+["It is not that we have a short time to live, but that we waste a lot of it.","Seneca · On the Shortness of Life; translation varies"],
+["The only true wisdom is in knowing you know nothing.","Socrates · paraphrase of ideas in Plato's dialogues"],
+["I think, therefore I am.","René Descartes · Discourse on the Method"],
+["One must imagine Sisyphus happy.","Albert Camus · The Myth of Sisyphus"],
+["There is nothing either good or bad, but thinking makes it so.","William Shakespeare · Hamlet"],
+["Life can only be understood backwards; but it must be lived forwards.","Søren Kierkegaard · Journals; translation varies"],
+["The mind is furnished with ideas by experience alone.","John Locke · An Essay Concerning Human Understanding"],
+["Happiness depends upon ourselves.","Aristotle · Nicomachean Ethics; translation varies"],
+["The greatest wealth is to live content with little.","Plato · commonly attributed; exact source uncertain"],
+["Freedom is what you do with what's been done to you.","Jean-Paul Sartre · commonly translated from Being and Nothingness"]
+];
+const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000);
+const q=quotes[((day%quotes.length)+quotes.length)%quotes.length];
+document.getElementById('dailyQuote').textContent=q[0];document.getElementById('quoteAuthor').textContent='— '+q[1];
+document.getElementById('quoteDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+document.getElementById('year').textContent=new Date().getFullYear();
+const debates=[["Can a person truly change, or do they only learn to manage who they are?","Consider habit, identity, accountability and the role of time."],["Is honesty always the best choice, even when it causes pain?","Think about intention, kindness, consequences and trust."],["Does adversity make people stronger, or does it simply reveal their strength?","Consider what support, choice and circumstances contribute."],["Is forgiveness something we owe others, or something we choose for ourselves?","Separate forgiveness from reconciliation and restored trust."],["Would a life without struggle be a meaningful life?","Think about growth, comfort, purpose and the value of challenge."],["Is it better to be respected or liked?","Explore the difference between approval, trust and character."],["Can you understand someone without agreeing with them?","Consider empathy, boundaries and intellectual humility."]];
+let debateIndex=0;document.getElementById('newDebate').addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*debates.length)}while(next===debateIndex&&debates.length>1);debateIndex=next;document.getElementById('debateQuestion').textContent=debates[next][0];document.getElementById('debateSub').textContent=debates[next][1]});
+document.getElementById('menuBtn').addEventListener('click',()=>{const nav=document.getElementById('navlinks');const open=nav.classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',String(open))});
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navlinks').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false')}));
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+document.getElementById('saveJournal').addEventListener('click',()=>{const title=document.getElementById('journalTitle').value;const body=document.getElementById('journalText').value;try{localStorage.setItem('afterword-growth-journal',JSON.stringify({title,body,updated:new Date().toISOString()}));document.getElementById('saveStatus').textContent='Saved on this device.'}catch(e){document.getElementById('saveStatus').textContent='Could not save in this browser.'}});
+try{const saved=JSON.parse(localStorage.getItem('afterword-growth-journal')||'null');if(saved){document.getElementById('journalTitle').value=saved.title||'';document.getElementById('journalText').value=saved.body||''}}catch(e){}
 </script>
-
-</body>
-</html>
+</body></html>
